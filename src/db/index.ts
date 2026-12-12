@@ -1,0 +1,10 @@
+// src/db/index.ts
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import * as appSchema from "./schema";
+import * as authSchema from "./auth-schema";
+
+const schema = { ...appSchema, ...authSchema };
+
+const client = postgres(process.env.DATABASE_URL!);
+export const db = drizzle(client, { schema });
